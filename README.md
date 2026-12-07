@@ -2,8 +2,8 @@
 
 A real-time Deep Learning web application and REST API built with **TensorFlow/Keras** and **FastAPI** that recognizes handwritten digits (`0–9`) from either an interactive browser drawing canvas or uploaded images, returning predicted digits with calibrated confidence scores.
 
-**Live Application:** `https://<your-render-service>.onrender.com`  
-**Interactive API Docs (Swagger):** `https://<your-render-service>about:sanitized`
+**Live Application:** `https://digitscan.onrender.com`  
+**Interactive API Docs (Swagger):** `https://.onrender.com`
 
 ---
 
