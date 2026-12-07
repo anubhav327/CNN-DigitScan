@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DigitScan — CNN Digit Recognizer</title>
+  <style>
+    :root {
+      --bg: #08090b; --surface: #111318; --surface-2: #181b22;
+      --border: #262b36; --text: #f3f4f6; --muted: #9ca3af;
+      --accent: #38bdf8; --success: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, #102033 0%, var(--bg) 45%);
+      color: var(--text); font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; padding: 2rem 1.25rem;
+    }
+    .shell { max-width: 780px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .eyebrow { font-family: monospace; font-size: 0.78rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 0.4rem; }
+    .lede { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; text-align: center; }
+    canvas { background: #ffffff; border-radius: 12px; border: 2px solid var(--accent); cursor: crosshair; touch-action: none; }
+    .row { display: flex; gap: 0.6rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.65rem 1.2rem; border: none; border-radius: 8px; background: var(--accent);
+      color: #08090b; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    input[type="file"] { width: 100%; margin-top: 0.75rem; padding: 0.6rem; background: var(--surface-2); border: 1px dashed var(--border); border-radius: 8px; color: var(--muted); }
+    .big-digit { font-family: monospace; font-size: 4.5rem; font-weight: 700; color: var(--success); margin: 1rem 0 0.4rem; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topbar">
+      <span class="eyebrow">TensorFlow CNN • MNIST • FastAPI</span>
+      <span id="apiStatus" style="font-family: monospace; font-size: 0.8rem; color: var(--muted);">Checking API...</span>
+    </div>
+    <h1>Handwritten Digit Recognizer</h1>
+    <p class="lede">Draw any digit (0–9) on the white canvas or upload an image to run real-time CNN inference.</p>
+
+    <div class="grid">
+      <section class="panel">
+        <canvas id="drawPad" width="224" height="224"></canvas>
+        <div class="row">
+          <button type="button" class="btn" id="predictPadBtn">Predict Drawing</button>
+          <button type="button" class="btn btn-ghost" id="clearPadBtn">Clear</button>
+        </div>
+        <div style="margin-top: 1.2rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+          <p style="font-size: 0.82rem; color: var(--muted);">Or upload a digit image:</p>
+          <input type="file" id="fileInput" accept="image/*">
+        </div>
+      </section>
+
+      <aside class="panel" style="display: flex; flex-direction: column; justify-content: center;">
+        <span style="font-family: monospace; font-size: 0.82rem; color: var(--muted);">PREDICTED DIGIT</span>
+        <div class="big-digit" id="digitOut">—</div>
+        <p id="confOut" style="font-family: monospace; color: var(--muted); font-size: 0.95rem;">Confidence: —</p>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
